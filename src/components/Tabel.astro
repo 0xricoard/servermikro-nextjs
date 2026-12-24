@@ -1,0 +1,9 @@
+---
+interface Props { judul: string; kolom: string[]; baris: string[][]; jenis?: 'hosting' | 'proxy' | 'vps'; lebar?: boolean }
+const { judul, kolom, baris, jenis, lebar = false } = Astro.props;
+---
+<table role="table" class:list={['tabel', jenis && `tabel--${jenis}`, lebar && 'tabel--lebar']}>
+  <caption class="baca">{judul}</caption>
+  <thead role="rowgroup"><tr role="row">{kolom.map((k) => <th role="columnheader" scope="col">{k}</th>)}</tr></thead>
+  <tbody role="rowgroup">{baris.map((b) => <tr role="row">{b.map((isi, i) => i === 0 ? <th role="rowheader" scope="row">{isi}</th> : <td role="cell" class:list={[isi === 'Tidak ada' && 'kosong']} data-label={kolom[i]}>{isi.replace(/(\d) akun/, "$1\u00a0akun")}</td>)}</tr>)}</tbody>
+</table>

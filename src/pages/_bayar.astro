@@ -1,0 +1,31 @@
+---
+import Alur from '../layouts/Alur.astro';
+import Kosong from '../components/Kosong.astro';
+import { tautan } from '../data/situs';
+const cara = [['QRIS', 'Scan dari m-banking atau e-wallet'], ['Transfer bank', 'Lewat nomor virtual account']];
+---
+<Alur judul="Bayar" langkah={2} sub="Isi datamu sekali, akunmu langsung jadi." deskripsi="Isi data dan pilih cara bayar." pratinjau="Nggak ada uang yang ditagih. Isi data contoh saja, nggak ada yang dikirim atau disimpan.">
+  <Kosong judul="Belum ada yang perlu dibayar" isi="Keranjangmu masih kosong. Pilih paket dulu, ya." />
+  <!-- Pembayaran dan akun belum tersambung. Kolom sengaja tanpa name, jadi isinya tidak pernah terkirim. -->
+  <form class="alur" method="dialog" data-bayar hidden>
+    <div class="kotak alur__utama">
+      <div class="judul-baris"><h2 class="h3">Data kamu</h2><p class="punya-akun">Sudah punya akun? <a href={tautan.login}>Masuk</a></p></div>
+      <div class="data-diri">
+        <div class="isian"><label for="nama">Nama lengkap</label><input id="nama" type="text" autocomplete="name" placeholder="Nama kamu" required maxlength="100" aria-describedby="g-nama" data-kosong="Isi namamu dulu, ya." /><p class="galat" id="g-nama"></p></div>
+        <div class="isian"><label for="wa">Nomor WhatsApp</label><input id="wa" type="tel" autocomplete="tel" placeholder="08xx" required maxlength="20" pattern="(\+?62|0)[ \-]?8([ \-]?\d)&#123;7,11&#125;" aria-describedby="g-wa" data-kosong="Isi nomor WhatsApp-mu." data-salah="Nomornya belum pas. Contoh: 081234567890" /><p class="galat" id="g-wa"></p></div>
+        <div class="isian"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="nama@email.com" required maxlength="200" aria-describedby="g-email" data-kosong="Isi emailmu dulu, ya." data-salah="Emailnya belum lengkap. Contoh: nama@email.com" /><p class="galat" id="g-email"></p></div>
+        <div class="isian"><label for="sandi">Buat kata sandi</label><input id="sandi" type="password" autocomplete="new-password" required maxlength="200" aria-describedby="g-sandi" data-kosong="Buat kata sandi dulu, ya." /><p class="galat" id="g-sandi"></p></div>
+      </div>
+      <fieldset><legend class="h3">Cara bayar <span class="label-contoh">Contoh</span></legend><div class="cara">{cara.map(([a, b], i) => <label class="pilih"><input type="radio" name="cara" value={a} checked={i === 0} /><b>{a}</b> <span>{b}</span></label>)}</div></fieldset>
+    </div>
+    <section class="kotak alur__ringkas" aria-labelledby="ringkas">
+      <h2 class="h3" id="ringkas">Pesananmu</h2>
+      <dl class="rincian" data-rincian></dl>
+      <p class="total"><span>Total per bulan</span> <strong data-total></strong></p>
+      <div class="kabar" role="status" data-kabar tabindex="-1"></div>
+      <button class="tombol" type="submit"><span>Bayar <span data-total></span></span></button>
+      <p class="alur__kecil">Ini masih percobaan, uangmu aman. Garansi uang kembali 7 hari cuma berlaku buat hosting.</p>
+    </section>
+  </form>
+</Alur>
+<script>import '../scripts/pesan';</script>

@@ -1,0 +1,35 @@
+---
+// Contoh website di dalam jendela browser. Semua isinya karangan, jadi dibaca sebagai satu gambar berlabel "Contoh".
+import { Picture } from 'astro:assets';
+import meja from '../assets/meja.jpg';
+import kopi from '../assets/kopi.jpg';
+import keramik from '../assets/keramik.jpg';
+interface Props { jenis: 'meja' | 'kopi' | 'keramik'; ringkas?: boolean; label?: string; alamat?: string; judul?: boolean; sizes: string; utama?: boolean; putar?: boolean; class?: string }
+const { jenis, ringkas = false, label, alamat, judul = true, sizes, utama = false, putar = false, class: kelas } = Astro.props;
+const foto = { meja, kopi, keramik };
+const alt = {
+  meja: 'Contoh website toko mebel Selasar Kayu: foto meja kayu bundar dengan judul Meja kayu yang dibuat sesuai ukuran ruanganmu.',
+  kopi: 'Contoh website kedai kopi: foto meja bar dan rak kopi, dengan jam buka tiap hari 07.00 sampai 22.00.',
+  keramik: 'Contoh website Studio Keramik: foto deretan vas buatan tangan.',
+}[jenis];
+// putar: tiga contoh website bergantian di jendela yang sama.
+const lapis = putar ? [jenis, ...(['kopi', 'meja', 'keramik'] as const).filter((j) => j !== jenis)] : [jenis];
+---
+<div class:list={['peramban', `peramban--${jenis}`, ringkas && 'peramban--ringkas', putar && 'peramban--putar', kelas]} role="img" aria-label={putar ? 'Tiga contoh website bergantian: Studio Keramik, kedai kopi, dan toko mebel Selasar Kayu.' : alt}>
+  <div class="peramban__bar" aria-hidden="true"><i></i><i></i><i></i><span class="peramban__alamat">{alamat}</span>{label && <span class="peramban__label">{label}</span>}</div>
+  <div class="peramban__isi" aria-hidden="true">
+    {lapis.map((j, i) => (
+      <div class:list={['lapis', `lapis--${j}`]} style={putar ? `--i:${i}` : undefined}>
+        <Picture src={foto[j]} formats={['avif', 'webp']} widths={[480, 720, 960, 1280, 1800]} {sizes} alt="" loading={utama && !i ? 'eager' : 'lazy'} fetchpriority={utama && !i ? 'high' : undefined} quality={62} />
+        {j === 'meja' && (
+          <div class="meja">
+            <p class="meja__atas"><span class="serif">Selasar Kayu</span><span class="meja__menu"><span>Meja</span><span>Kursi</span><span>Pesan khusus</span><span>Kontak</span></span></p>
+            <p class="meja__bawah"><span class="serif">Meja kayu yang dibuat<br />sesuai ukuran ruanganmu</span><span class="meja__tombol">Lihat meja</span></p>
+          </div>
+        )}
+        {j === 'kopi' && <div class="kopi"><p>Menu</p><p>Buka tiap hari<br />07.00–22.00</p></div>}
+        {j === 'keramik' && <div class="keramik"><p>Studio Keramik</p>{judul && <p class="serif">Vas buatan<br />tangan</p>}</div>}
+      </div>
+    ))}
+  </div>
+</div>

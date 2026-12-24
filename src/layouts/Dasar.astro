@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/host-grotesk/wght.css';
+import '@fontsource/newsreader/latin-500.css';
+import '../styles/dasar.css';
+import fontUtama from '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url';
+import Kepala from '../components/Kepala.astro';
+import Cahaya from '../components/Cahaya.astro';
+interface Props { judul: string; deskripsi: string; draf?: boolean; cahaya?: 'beranda' | 'halaman' | 'masuk'; tanpaMenu?: boolean }
+const { judul, deskripsi, draf = false, cahaya = 'halaman', tanpaMenu = false } = Astro.props;
+// Alamat resmi halaman tanpa .html, sama dengan aturan .htaccess dan sitemap.
+const situs = Astro.site ?? new URL('https://servermikro.com');
+const jalur = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
+const kanonik = new URL(jalur, situs).href;
+const gambarBagi = new URL('/og.png', situs).href;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    {draf && <meta name="robots" content="noindex" />}
+    {!draf && <link rel="canonical" href={kanonik} />}
+    <meta name="theme-color" content="#070D26" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Servermikro" />
+    {!draf && <meta property="og:url" content={kanonik} />}
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content={gambarBagi} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Servermikro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUtama} as="font" type="font/woff2" crossorigin />
+    <!-- Google AdSense (dari situs lama) -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9917389238286564" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <a class="lompat" href="#isi">Lompat ke isi</a>
+    <div class:list={['halaman', tanpaMenu && 'halaman--masuk']}>
+      <Cahaya jenis={cahaya} />
+      {tanpaMenu ? <slot name="kepala" /> : <Kepala />}
+      <main id="isi" tabindex="-1"><slot /></main>
+      <slot name="kaki" />
+    </div>
+    <script>import '../scripts/situs';</script>
+  </body>
+</html>

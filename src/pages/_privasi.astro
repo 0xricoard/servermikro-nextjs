@@ -1,0 +1,14 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import { kontak } from '../data/situs';
+---
+<Dasar judul="Privasi | Servermikro" deskripsi="Draf halaman privasi Servermikro." draf>
+  <div class="teks">
+    <p class="draf">Draf</p><h1>Privasi</h1>
+    <h2>Form Kontak</h2><p>Form di halaman Kontak meminta nama, email, subjek, dan pesan.</p>
+    <h2>Daftar akun</h2><p>Saat daftar akun di toko, kamu diminta mengisi nama, email, nomor telepon, dan alamat.</p>
+    <h2>Tanya soal datamu</h2><p>Kirim email ke <a href={`mailto:${kontak.email}`}>{kontak.email}</a>.</p>
+  </div>
+  <Penutup slot="kaki" baris={['Ada yang belum jelas?', 'Tanya dulu aja.']} />
+</Dasar>

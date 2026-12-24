@@ -1,0 +1,14 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import Kutipan from '../components/Kutipan.astro';
+import { testimoni } from '../data/situs';
+const urut = [0, 3, 1, 4, 2, 5].map((i) => testimoni[i]);
+---
+<Dasar judul="Testimoni pelanggan | Servermikro" deskripsi="Cerita pelanggan web hosting, VPS, RDP, sampai proxy Servermikro.">
+  <div class="kolom">
+    <div class="hero"><h1>Kata mereka yang sudah pakai</h1><p class="hero__sub">Dari pelanggan web hosting, VPS, RDP, sampai proxy.</p></div>
+    <div class="susun muncul jarak-hero">{urut.map((t) => <Kutipan {...t} />)}</div>
+  </div>
+  <Penutup slot="kaki" baris={['Mau coba juga?', 'Chat aja dulu.']} />
+</Dasar>

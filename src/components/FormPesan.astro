@@ -1,0 +1,47 @@
+---
+import { akhiranGratis, lokasiServer, paketServer, panel, produk, type Jenis } from '../data/pesan';
+import { paketVps } from '../data/situs';
+interface Props { jenis: Jenis }
+const { jenis } = Astro.props;
+const p = produk[jenis], hosting = jenis === 'hosting';
+const awal = hosting ? 2 : 1;
+const kelompok = hosting
+  ? panel.map((x) => ({ kunci: x.nama, kolom: ['Penyimpanan', 'Email', 'Per bulan'], baris: x.baris }))
+  : [{ kunci: 'server', kolom: paketVps.kolom, baris: paketServer }];
+const ringkas = hosting ? [['Paket', 'paket', 'cPanel 5 GB'], ['SSL dan backup', '', 'Gratis'], ['Alamat website', 'alamat', 'Gratis']]
+  : [['Paket', 'paket', `${paketServer[1][0]}, RAM ${paketServer[1][1]}`], [p.sistem, 'sistem', p.awal], ['Lokasi', 'lokasi', lokasiServer[0]]];
+---
+<noscript><p class="kabar">Halaman ini butuh JavaScript. Kamu bisa <a href={p.toko}>pesan langsung di toko Servermikro</a>.</p></noscript>
+<form class="alur" method="dialog" data-pesan={jenis}>
+  <div class="kotak alur__utama">
+    {hosting && <fieldset><legend>Panel hosting</legend><div class="opsi opsi--2">{panel.map((x, i) => <label class="pilih"><input type="radio" name="panel" value={x.nama} checked={i === 0} />{x.nama}</label>)}</div></fieldset>}
+    {kelompok.map((k, i) => (
+      <fieldset data-kelompok={k.kunci} hidden={i > 0} disabled={i > 0}>
+        <legend>Paket{hosting && <span class="baca"> {k.kunci}</span>}</legend>
+        <div class:list={['daftar-paket', !hosting && 'daftar-paket--server']}>
+          <div class="daftar-paket__kepala" aria-hidden="true">{k.kolom.map((n) => <span>{n}</span>)}</div>
+          {k.baris.map((b, n) => <label class="pilih"><input type="radio" name={`paket-${k.kunci}`} value={n} checked={n === awal} />{b.map((isi, j) => <span><span class="ket">{k.kolom[j]} </span>{isi}</span>)}</label>)}
+        </div>
+      </fieldset>
+    ))}
+    {!hosting && <fieldset><legend>{p.sistem}</legend><div class={`opsi opsi--${p.pilihan.length}`}>{p.pilihan.map((o) => <label class="pilih"><input type="radio" name="sistem" value={o} checked={o === p.awal} />{o}</label>)}</div></fieldset>}
+    {!hosting && <fieldset><legend>Lokasi server</legend><div class="opsi opsi--3">{lokasiServer.map((o, i) => <label class="pilih"><input type="radio" name="lokasi" value={o} checked={i === 0} />{o}</label>)}</div></fieldset>}
+    {hosting && (
+      <fieldset><legend>Alamat website</legend>
+        <div class="opsi opsi--2"><label class="pilih"><input type="radio" name="alamat" value="gratis" checked />Alamat gratis</label><label class="pilih"><input type="radio" name="alamat" value="sendiri" />Domain sendiri</label></div>
+        <div class="isian isian--alamat" data-alamat="gratis"><label for="gratis">Nama alamatmu</label><div class="berakhiran"><input id="gratis" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="namausahamu" required maxlength="63" pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?" aria-describedby="g-gratis ket-gratis" data-kosong="Isi nama alamatmu dulu, ya." data-salah="Pakai huruf, angka, atau tanda hubung saja. Contoh: namausahamu" /><span id="ket-gratis">{akhiranGratis}</span></div><p class="galat" id="g-gratis"></p></div>
+        <div class="isian isian--alamat" data-alamat="sendiri" hidden><label for="sendiri">Domain yang sudah kamu punya</label><input id="sendiri" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="namausahamu.com" required disabled maxlength="253" pattern="([a-z0-9]([a-z0-9\-]*[a-z0-9])?\.)+[a-z]([a-z0-9\-]*[a-z0-9])" aria-describedby="g-sendiri" data-kosong="Isi domainmu dulu, ya." data-salah="Domainnya belum lengkap. Contoh: namausahamu.com" /><p class="galat" id="g-sendiri"></p></div>
+        <p class="alur__kecil">Di pratinjau ini belum dicek apakah alamatnya masih tersedia.</p>
+      </fieldset>
+    )}
+  </div>
+  <section class="kotak alur__ringkas" aria-labelledby="ringkas">
+    <h2 class="h3" id="ringkas">Pesananmu</h2>
+    <dl class="rincian">{ringkas.map(([a, kunci, isi]) => <div><dt>{a}</dt><dd data-ringkas={kunci || undefined}>{isi}</dd></div>)}</dl>
+    <p class="total" role="status"><span>Total per bulan</span> <strong data-total>{hosting ? panel[0].baris[awal][2] : paketServer[awal][4]}</strong></p>
+    <div class="kabar" role="status" data-kabar tabindex="-1"></div>
+    <button class="tombol" type="submit">Masukkan keranjang</button>
+    <p class="alur__kecil">{hosting ? 'Kalau nggak cocok, uangmu bisa kembali dalam 7 hari.' : 'Garansi uang kembali 7 hari cuma berlaku buat hosting.'}</p>
+  </section>
+</form>
+<script>import '../scripts/pesan';</script>

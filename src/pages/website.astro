@@ -1,0 +1,49 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import Peramban from '../components/Peramban.astro';
+import Ikon from '../components/Ikon.astro';
+import { hargaWebsiteTampil, kontak, paketWebsite, siapkan, termasukWebsite } from '../data/situs';
+// Pesan awal WhatsApp sesuai paket yang dipilih.
+const wa = (teks: string) => `${kontak.whatsappUrl}?text=${encodeURIComponent(teks)}`;
+const jadwal = [['09.00', 'AC kantor lantai 2', 'Selesai'], ['11.00', 'AC ruang rapat', 'Dikerjakan'], ['14.00', 'AC gudang', 'Menunggu']];
+---
+<Dasar judul="Bikin website dan aplikasi | Servermikro" deskripsi="Company profile, toko online, sampai sistem khusus. Ceritakan kebutuhanmu, kami yang kerjakan. Harga sesuai kebutuhan.">
+  <div class="kolom">
+    <div class="hero">
+      <h1>Bikin website dan aplikasi</h1>
+      <p class="hero__sub">Company profile, toko online, sampai sistem khusus. <br class="lebar" />Ceritakan kebutuhanmu, kami yang kerjakan.</p>
+      <div class="hero__aksi"><a class="tombol" href={kontak.whatsappUrl}>Chat WhatsApp</a></div>
+      <Peramban class="muncul peramban--tinggi peramban--utama" jenis="meja" alamat="selasarkayu.com/meja" label="Contoh" sizes="(min-width: 60em) 900px, 92vw" utama />
+    </div>
+    <section class="bagian" aria-labelledby="pilih">
+      <div class="judul"><h2 id="pilih">Pilih sesuai kebutuhanmu</h2><p>Belum yakin butuh yang mana? Ceritakan usahanya, nanti kami bantu pilihkan.</p></div>
+      <div class="grid grid--12">
+        <div class="kotak contoh-kotak s7"><div class="contoh-kotak__atas"><div><h3>Toko online</h3><p>Tampilkan produk, terima pesanan dari mana saja.</p></div><span>Contoh</span></div><Peramban jenis="keramik" ringkas alamat="" sizes="(min-width: 60em) 590px, 92vw" class="peramban--potong" /></div>
+        <div class="kotak contoh-kotak s5"><div class="contoh-kotak__atas"><div><h3>Company profile</h3><p>Kenalkan usahamu dan cara menghubunginya.</p></div><span>Contoh</span></div><Peramban jenis="kopi" ringkas alamat="" sizes="(min-width: 60em) 402px, 92vw" class="peramban--potong" /></div>
+        <div class="kotak contoh-kotak khusus s12">
+          <div class="contoh-kotak__atas"><div><h3>Sistem khusus</h3><p>Aplikasi yang ikut cara kerja usahamu. <br class="lebar" />Misalnya jadwal, stok, atau catatan pesanan.</p></div></div>
+          <div class="jadwal"><p>Jadwal servis hari ini<span>Contoh aplikasi</span></p><ul>{jadwal.map(([a, b, c]) => <li><span>{a}</span><span>{b}</span><b class:list={[c === 'Dikerjakan' && 'kini']}>{c}</b></li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="bagian" aria-labelledby="harga">
+      <div class="judul"><h2 id="harga">Harga pembuatan website</h2><p>{hargaWebsiteTampil ? 'Butuh sistem khusus? Harganya dihitung sesuai kebutuhanmu.' : 'Harganya dihitung sesuai kebutuhanmu. Ceritakan dulu, nanti kami hitungkan.'}</p></div>
+      <div class="grid grid--2">
+        {paketWebsite.map((p) => (
+          <div class="kotak paket"><h3>{p.nama}</h3><p>{p.isi}</p>
+            {hargaWebsiteTampil ? <><p class="besar paket__harga">{p.harga}</p><p class="paket__kelola">Biaya pengelolaan tahun ke{'\u2011'}2 {p.kelola}</p>
+            <ul class="centang">{p.fitur.map((f) => <li><Ikon nama="centang" />{f}</li>)}</ul></> : <p class="h3 paket__harga paket__sesuai">Harga sesuai kebutuhan</p>}
+            <a class="tombol" href={wa(p.pesanWa)}>{p.tombol}</a></div>
+        ))}
+      </div>
+      {hargaWebsiteTampil && <><h3 class="anak-judul">Dua paket ini sudah termasuk</h3>
+      <dl class="pasangan pasangan--3">{termasukWebsite.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></>}
+    </section>
+    <section class="bagian" aria-labelledby="siap">
+      <div class="judul"><h2 id="siap">Siapkan ini sebelum chat</h2><p>Nggak harus lengkap. Seadanya dulu juga nggak apa-apa.</p></div>
+      <dl class="kotak pasangan pasangan--kotak">{siapkan.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+    </section>
+  </div>
+  <Penutup slot="kaki" baris={['Bingung pilih paket?', 'Tanya dulu aja.']} />
+</Dasar>

@@ -1,0 +1,32 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Kaki from '../components/Kaki.astro';
+import { formUrl, kontak } from '../data/situs';
+---
+<Dasar judul="Hubungi Servermikro" deskripsi={`Tanya layanan, harga, atau kendala lewat WhatsApp 0895-3659-06433 atau email support@servermikro.com${formUrl ? ', atau form' : ''}.`}>
+  <div class="kolom kontak">
+    <div>
+      <h1>Hubungi <br />Servermikro</h1>
+      <p class="kontak__sub">Mau tanya layanan, harga, atau lagi ada kendala? {formUrl ? 'Chat aja, atau isi form ini.' : 'Chat aja, atau kirim email.'}</p>
+      <div class="kontak__wa"><a class="tombol" href={kontak.whatsappUrl}>Chat WhatsApp</a><p><a href={kontak.whatsappUrl}>{kontak.whatsapp}</a><br />Jam 9 pagi sampai 9 malam WIB</p></div>
+      <dl class="info">
+        <div><dt>Email</dt><dd><a href={`mailto:${kontak.email}`}>{kontak.email}</a></dd></div>
+        <div><dt>Kantor</dt><dd>{kontak.perusahaan}</dd><dd class="info__kecil">{kontak.alamat.join(' ')}</dd></div>
+      </dl>
+    </div>
+    {/* Form disembunyikan selama penerimanya (PUBLIC_FORM_URL) belum ada. */}
+    {formUrl && <form class="kotak pesan" action={`mailto:${kontak.email}`} method="post" enctype="text/plain" data-url={formUrl} data-wa={kontak.whatsappUrl} data-email={kontak.email} aria-labelledby="tulis">
+      <h2 class="h3" id="tulis">Tulis pesanmu</h2>
+      <div class="pesan__dua">
+        <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required maxlength="100" aria-describedby="g-nama" data-kosong="Isi namamu dulu, ya." /><p class="galat" id="g-nama"></p></div>
+        <div class="isian"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required maxlength="200" aria-describedby="g-email" data-kosong="Isi emailmu supaya kami bisa balas." data-salah="Emailnya belum lengkap. Contoh: nama@email.com" /><p class="galat" id="g-email"></p></div>
+      </div>
+      <div class="isian"><label for="subjek">Subjek</label><input id="subjek" name="subjek" type="text" placeholder="Mau tanya soal apa?" required maxlength="150" aria-describedby="g-subjek" data-kosong="Tulis singkat mau tanya soal apa." /><p class="galat" id="g-subjek"></p></div>
+      <div class="isian"><label for="pesan">Pesan</label><textarea id="pesan" name="pesan" placeholder="Ceritakan kebutuhan atau kendalamu" required maxlength="5000" aria-describedby="g-pesan" data-kosong="Ceritakan sedikit kebutuhan atau kendalamu."></textarea><p class="galat" id="g-pesan"></p></div>
+      <div class="kabar" role="status" data-kabar tabindex="-1"></div>
+      <button class="tombol" type="submit">Kirim pesan</button>
+    </form>}
+  </div>
+  <Kaki slot="kaki" />
+</Dasar>
+<script>import '../scripts/form';</script>

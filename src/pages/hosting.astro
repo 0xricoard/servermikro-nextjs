@@ -1,0 +1,36 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import Ikon from '../components/Ikon.astro';
+import Tabel from '../components/Tabel.astro';
+import { paketHosting, tanya } from '../data/situs';
+---
+<Dasar judul="Hosting untuk websitemu | Servermikro" deskripsi="Hosting cPanel dan DirectAdmin dengan server di Singapura, SSL gratis, dan backup harian. Mulai Rp5.099 per bulan.">
+  <div class="kolom">
+    <div class="hero"><h1>Hosting untuk websitemu</h1><p class="hero__sub">Server di Singapura. Sudah dapat SSL gratis dan backup harian.</p></div>
+    <div class="muncul jarak-hero" id="harga">
+    <nav class="harga-lain" aria-label="Harga layanan lain"><span>Cari harga lain?</span><a class="tombol tombol--samar" href="/website#harga">Harga website</a><a class="tombol tombol--samar" href="/server">Harga server dan proxy</a></nav>
+    <div class="grid grid--tabel">
+      {paketHosting.map((p) => (
+        <section class="kotak paket" aria-label={`Paket hosting ${p.nama}`}><h2 class="h3">{p.nama}</h2><p>{p.isi}</p>
+          <Tabel judul={`Harga hosting ${p.nama}`} kolom={['Penyimpanan', 'Email', 'Per bulan']} baris={p.baris} jenis="hosting" /><a class="tombol" href={p.href}>{p.tombol}</a></section>
+      ))}
+    </div>
+    </div>
+    <section class="bagian" aria-labelledby="dapat">
+      <div class="judul"><h2 id="dapat">Semua paket sudah dapat ini</h2></div>
+      <div class="grid grid--12">
+        <div class="kotak s7"><p class="alamat alamat--besar"><Ikon nama="gembok" /><span><span>https://</span><span>websitemu.com</span></span></p><h3>SSL gratis</h3><p>Ada gembok ini, artinya koneksi ke websitemu aman.</p></div>
+        <div class="kotak s5 surel"><p class="h3">halo@websitemu.com</p><h3>Email pakai nama usahamu</h3><p>Jumlah akunnya ikut paket.</p></div>
+        <div class="kotak s4"><h3>Backup harian</h3><p>Salinan websitemu dibuat tiap hari.</p></div>
+        <div class="kotak s4"><h3>WordPress sekali klik</h3><p>Pasang langsung dari panel hosting.</p></div>
+        <div class="kotak s4"><h3>Alamat gratis</h3><p>Belum punya domain? Pakai subdomain dari kami.</p></div>
+      </div>
+    </section>
+    <section class="bagian" aria-labelledby="tanya">
+      <div class="judul"><h2 id="tanya">Yang sering ditanyakan</h2></div>
+      <div class="tanya">{tanya.map(([a, b]) => <details open><summary>{a}<Ikon nama="kanan" /></summary><p>{b}</p></details>)}</div>
+    </section>
+  </div>
+  <Penutup slot="kaki" baris={['Bingung pilih paket?', 'Tanya dulu aja.']} />
+</Dasar>

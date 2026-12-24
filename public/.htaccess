@@ -1,0 +1,44 @@
+# Aturan untuk hosting Apache atau LiteSpeed (cPanel, DirectAdmin).
+# Taruh semua isi ZIP langsung di public_html, bukan di dalam subfolder.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# /index.html ke /, dan /hosting.html ke /hosting
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+# /hosting/ ke /hosting
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /hosting membuka berkas hosting.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ /$1.html [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+# Nama berkas ini berubah tiap versi, jadi aman disimpan lama.
+<FilesMatch "\.[A-Za-z0-9_-]{8,}\.(js|woff2?)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

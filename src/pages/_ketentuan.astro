@@ -1,0 +1,14 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+---
+<Dasar judul="Ketentuan | Servermikro" deskripsi="Draf ketentuan layanan Servermikro." draf>
+  <div class="teks">
+    <p class="draf">Draf</p><h1>Ketentuan</h1>
+    <h2>Layanan</h2><p>Servermikro menjual hosting cPanel dan DirectAdmin, VPS Linux, RDP Windows, VPS NAT, dan proxy, serta membuat website dan aplikasi.</p>
+    <h2>Pesanan</h2><p>Pesanan hosting cPanel dan DirectAdmin diproses otomatis. Pesanan VPS dan RDP yang masuk di luar jam chat diproses pada jam kerja.</p>
+    <h2>Jam chat</h2><p>Chat dibalas jam 09.00 sampai 21.00 WIB. Email dan tiket bisa dikirim kapan saja.</p>
+    <h2>Uptime</h2><p>Jaminan uptime 99,9%.</p>
+  </div>
+  <Penutup slot="kaki" baris={['Ada yang belum jelas?', 'Tanya dulu aja.']} />
+</Dasar>

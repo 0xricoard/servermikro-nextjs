@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { menu, tautan } from '../data/situs';
+const kini = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+---
+<header class="kepala">
+  <Logo />
+  <nav class="menu" aria-label="Menu utama">
+    <ul>{menu.map((m) => <li><a href={m.href} aria-current={kini === m.href ? 'page' : undefined}>{m.label}</a></li>)}</ul>
+  </nav>
+  <a class="tombol tombol--kecil kepala__masuk" href={tautan.login}>Masuk ke akun</a>
+  <button class="buka-menu" type="button" popovertarget="panel-menu">
+    <span>Menu</span>
+    <svg width="20" height="14" viewBox="0 0 20 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 2h17M1.5 12h17" /></svg>
+  </button>
+  <div class="panel" id="panel-menu" popover role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="panel__atas">
+      <Logo />
+      <button class="buka-menu" type="button" popovertarget="panel-menu" popovertargetaction="hide">
+        <span>Tutup</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14" /></svg>
+      </button>
+    </div>
+    <nav aria-label="Menu utama">
+      <ul>{menu.map((m) => <li><a href={m.href} aria-current={kini === m.href ? 'page' : undefined}>{m.label}</a></li>)}</ul>
+    </nav>
+    <a class="tombol" href={tautan.login}>Masuk ke akun</a>
+  </div>
+</header>

@@ -1,0 +1,27 @@
+---
+import Alur from '../layouts/Alur.astro';
+import Kosong from '../components/Kosong.astro';
+---
+<Alur judul="Keranjang" langkah={1} sub="Cek lagi pesananmu sebelum bayar." deskripsi="Cek layanan yang kamu pilih sebelum bayar.">
+  <div class="baca" role="status" data-suara></div>
+  <p class="kabar kabar--batal" data-batal hidden><span></span> <button type="button">Kembalikan</button></p>
+  <Kosong judul="Keranjangmu masih kosong" isi="Pilih paket dulu, nanti muncul di sini." />
+  <div class="alur" data-keranjang hidden>
+    <section class="kotak alur__utama" aria-label="Isi keranjang">
+      <ul class="layanan" data-daftar></ul>
+      <a class="tombol tombol--samar" href="/hosting#harga">Tambah layanan lain</a>
+    </section>
+    <section class="kotak alur__ringkas" aria-labelledby="ringkas">
+      <h2 class="h3" id="ringkas">Ringkasan</h2>
+      <dl class="rincian" data-rincian></dl>
+      <form class="kupon" method="dialog" data-kupon>
+        <div class="isian"><label class="baca" for="kupon">Kode kupon</label><input id="kupon" type="text" placeholder="Kode kupon" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="g-kupon" data-kosong="Isi kode kuponnya dulu." /><p class="galat" id="g-kupon"></p></div>
+        <button class="tombol tombol--samar" type="submit">Pakai</button>
+        <div class="kabar" role="status" data-kabar tabindex="-1"></div>
+      </form>
+      <p class="total"><span>Total per bulan</span> <strong data-total></strong></p>
+      <a class="tombol" href="/bayar">Lanjut bayar</a>
+    </section>
+  </div>
+</Alur>
+<script>import '../scripts/pesan';</script>

@@ -1,0 +1,24 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Kaki from '../components/Kaki.astro';
+import Logo from '../components/Logo.astro';
+import { tautan } from '../data/situs';
+---
+<Dasar judul="Masuk ke akun | Servermikro" deskripsi="Masuk ke akun Servermikro." cahaya="masuk" tanpaMenu>
+  <header class="kepala" slot="kepala"><Logo /></header>
+  <div class="masuk">
+    <h1>Masuk ke akun</h1>
+    <p>Belum punya akun? <a href={tautan.daftar}>Daftar</a></p>
+    <noscript><p class="kabar">Halaman ini butuh JavaScript. Kamu bisa <a href={tautan.login}>masuk langsung di toko Servermikro</a>.</p></noscript>
+    <!-- Belum tersambung ke toko. Kolom sengaja tanpa name, jadi sandi tidak pernah ikut terkirim. -->
+    <form method="dialog" data-masuk data-login={tautan.login}>
+      <div class="isian"><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="nama@email.com" required aria-describedby="g-email" data-kosong="Isi emailmu dulu, ya." data-salah="Emailnya belum lengkap. Contoh: nama@email.com" /><p class="galat" id="g-email"></p></div>
+      <div class="isian"><div class="sandi"><label for="sandi">Kata sandi</label><a href={tautan.lupaSandi}>Lupa kata sandi?</a></div><input id="sandi" type="password" autocomplete="current-password" required aria-describedby="g-sandi" data-kosong="Isi kata sandimu." /><p class="galat" id="g-sandi"></p></div>
+      <label class="ingat"><input type="checkbox" />Ingat saya</label>
+      <div class="kabar" role="status" data-kabar tabindex="-1"></div>
+      <button class="tombol" type="submit">Masuk</button>
+    </form>
+  </div>
+  <Kaki slot="kaki" tengah />
+</Dasar>
+<script>import '../scripts/form';</script>
