@@ -1,0 +1,29 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import Ikon from '../components/Ikon.astro';
+import Harga from '../components/Harga.astro';
+import { angka, layanan, lokasi } from '../data/situs';
+---
+<Dasar judul="Tentang Servermikro" deskripsi="Servermikro bikin website dan aplikasi untuk usaha, sekaligus menyediakan hosting dan servernya. Melayani sejak 2020.">
+  <div class="kolom">
+    <div class="hero"><h1>Tentang Servermikro</h1><p class="hero__sub">Kami bikin website dan aplikasi untuk usaha, <br class="lebar" />sekaligus menyediakan hosting dan servernya.</p></div>
+    <dl class="kotak angka angka--3 muncul">
+      <div><dt>Mulai melayani</dt><dd class="besar">{angka.sejak}</dd></div>
+      <div><dt>Uptime server</dt><dd class="besar">{angka.uptime}</dd></div>
+      <div><dt>Pilihan negara server</dt><dd class="besar">{angka.negara}</dd></div>
+    </dl>
+    <section class="bagian" aria-labelledby="misi"><div class="judul"><h2 id="misi">Misi kami</h2></div><p class="misi">Bantu usaha dan perorangan berkembang di internet, lewat layanan yang bisa diandalkan dengan harga yang terjangkau.</p></section>
+    <section class="bagian" id="layanan" aria-labelledby="bantu">
+      <div class="judul"><h2 id="bantu">Yang bisa kami bantu</h2><p>Mulai dari bikin websitenya sampai menyewakan servernya.</p></div>
+      <ul class="baris-layanan">
+        {layanan.map((l) => <li><a class="kotak" href={l.href}><Ikon nama={l.ikon} ukuran={32} /><div><h3>{l.nama}</h3><p class="redup">{l.isi}</p></div><Harga {...l.harga} /></a></li>)}
+      </ul>
+    </section>
+    <section class="bagian" aria-labelledby="negara">
+      <div class="judul"><h2 id="negara">Server di tiga negara</h2><p>Pakai prosesor AMD Ryzen 9 dan Intel Xeon, dengan penyimpanan NVMe dan SSD.</p></div>
+      <ul class="grid grid--12">{lokasi.map((l, i) => <li class:list={['kotak', lokasi.length === 5 && i < 2 ? 's6' : 's4']}><h3>{l.nama}</h3><p class="redup">{l.isi}</p></li>)}</ul>
+    </section>
+  </div>
+  <Penutup slot="kaki" baris={['Mau tanya soal layanan?', 'Chat aja.']} />
+</Dasar>

@@ -1,0 +1,21 @@
+---
+import Cahaya from './Cahaya.astro';
+import Kaki from './Kaki.astro';
+import { kontak } from '../data/situs';
+interface Props { baris: [string, string] }
+const { baris } = Astro.props;
+---
+<div class="penutup">
+  <Cahaya jenis="bawah" />
+  <section class="penutup__isi" aria-labelledby="judul-kontak">
+    <h2 class="judul-besar" id="judul-kontak">{baris[0]} <br />{baris[1]}</h2>
+    <a class="tombol" href={kontak.whatsappUrl}>Chat WhatsApp</a>
+    <dl class="info">
+      <div><dt>WhatsApp</dt><dd><a href={kontak.whatsappUrl}>{kontak.whatsapp}</a></dd><dd class="info__kecil">Dibalas jam 9 pagi sampai 9 malam WIB</dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${kontak.email}`}>{kontak.email}</a></dd><dd class="info__kecil">Email dan tiket bisa dikirim kapan saja</dd></div>
+      <div><dt>Kantor</dt><dd>{kontak.perusahaan}<br />{kontak.alamat[0]} <br class="lebar" />{kontak.alamat[1]}</dd><dd class="info__kecil">Melayani sejak 2020</dd></div>
+    </dl>
+  </section>
+  <slot />
+  <Kaki />
+</div>

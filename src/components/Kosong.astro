@@ -1,0 +1,9 @@
+---
+interface Props { judul: string; isi: string }
+const { judul, isi } = Astro.props;
+---
+<section class="kotak kosongan" data-kosongan hidden aria-labelledby="kosong">
+  <h2 class="h3" id="kosong" tabindex="-1">{judul}</h2><p>{isi}</p>
+  <div class="kosongan__aksi"><a class="tombol" href="/hosting#harga">Lihat hosting</a><a class="tombol tombol--samar" href="/server">Lihat server</a></div>
+</section>
+<noscript><p class="kabar">Halaman ini butuh JavaScript. Kalau ada kendala, <a href="/kontak">hubungi kami</a>.</p></noscript>

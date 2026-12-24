@@ -1,0 +1,13 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import { kontak } from '../data/situs';
+---
+<Dasar judul="Pengembalian dana | Servermikro" deskripsi="Draf halaman pengembalian dana Servermikro." draf>
+  <div class="teks">
+    <p class="draf">Draf</p><h1>Pengembalian dana</h1>
+    <h2>Garansi hosting</h2><p>Kalau hostingnya nggak cocok, uangmu bisa kembali dalam 7 hari setelah beli.</p>
+    <h2>Cara mengajukan</h2><p>Hubungi kami lewat <a href={kontak.whatsappUrl}>WhatsApp {kontak.whatsapp}</a> atau email ke <a href={`mailto:${kontak.email}`}>{kontak.email}</a>.</p>
+  </div>
+  <Penutup slot="kaki" baris={['Mau ajukan sekarang?', 'Chat aja.']} />
+</Dasar>

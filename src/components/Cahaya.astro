@@ -1,0 +1,6 @@
+---
+// Cahaya latar. Tanpa JavaScript atau WebGL, gambar diamnya tetap tampil.
+interface Props { jenis: 'beranda' | 'halaman' | 'bawah' | 'masuk' }
+const { jenis } = Astro.props;
+---
+<div class:list={['cahaya', `cahaya--${jenis}`]} data-cahaya={jenis === 'beranda' || jenis === 'halaman' ? '1' : '0.5'} aria-hidden="true"><canvas></canvas></div>

@@ -1,0 +1,14 @@
+---
+import Alur from '../layouts/Alur.astro';
+import Kosong from '../components/Kosong.astro';
+import { kontak, tautan } from '../data/situs';
+// Desainnya berjudul "Pembayaran diterima". Baru boleh dipakai kalau pembayaran asli sudah tersambung dan terkonfirmasi.
+---
+<Alur judul="Percobaan selesai" langkah={3} sub="Nanti status dan detail login layananmu bisa dicek di akunmu." deskripsi="Pratinjau halaman setelah pesanan selesai." pratinjau="Belum ada uang yang dibayar dan belum ada pesanan yang dibuat. Status di bawah cuma contoh.">
+  <Kosong judul="Belum ada pesanan" isi="Pilih paket dulu, lalu coba alurnya sampai selesai." />
+  <div class="selesai" data-selesai hidden>
+    <section class="kotak" aria-label="Status layanan"><ul class="layanan" data-daftar></ul></section>
+    <div class="kosongan__aksi"><a class="tombol" href={tautan.login}>Buka akun</a><a class="tombol tombol--samar" href={kontak.whatsappUrl}>Chat WhatsApp</a></div>
+  </div>
+</Alur>
+<script>import '../scripts/pesan';</script>

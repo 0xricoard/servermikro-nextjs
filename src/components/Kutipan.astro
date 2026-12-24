@@ -1,0 +1,5 @@
+---
+interface Props { nama: string; peran: string; isi: string }
+const { nama, peran, isi } = Astro.props;
+---
+<figure class="kotak kutipan"><blockquote><p>“{isi}”</p></blockquote><figcaption>{nama}<span>{peran}</span></figcaption></figure>

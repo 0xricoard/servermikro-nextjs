@@ -1,0 +1,8 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+---
+<Dasar judul="Halaman tidak ada | Servermikro" deskripsi="Halaman yang kamu cari tidak ada." draf>
+  <div class="kolom"><div class="hero"><h1>Halaman ini nggak ada</h1><p class="hero__sub">Mungkin alamatnya salah ketik atau halamannya sudah pindah.</p><div class="hero__aksi"><a class="tombol" href="/">Ke beranda</a></div></div></div>
+  <Penutup slot="kaki" baris={['Cari sesuatu?', 'Tanya dulu aja.']} />
+</Dasar>

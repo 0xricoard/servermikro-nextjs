@@ -1,0 +1,25 @@
+---
+import Dasar from './Dasar.astro';
+import Kaki from '../components/Kaki.astro';
+import Logo from '../components/Logo.astro';
+import { tautan } from '../data/situs';
+interface Props { judul: string; sub: string; langkah: 0 | 1 | 2 | 3; deskripsi: string; pratinjau?: string }
+const { judul, sub, langkah, deskripsi, pratinjau = 'Pesanan dan pembayaran di sini belum tersambung.' } = Astro.props;
+const daftar = [['Pilih paket', '/hosting#harga'], ['Keranjang', '/keranjang'], ['Bayar', '/bayar'], ['Selesai', '']];
+// Bisa balik ke langkah sebelumnya, dan keranjang selalu bisa dibuka. Setelah selesai, urutannya tidak bisa diklik lagi.
+const bisa = (i: number) => langkah < 3 && i !== langkah && (i < langkah || i === 1);
+---
+<Dasar judul={`${judul} | Servermikro`} deskripsi={deskripsi} cahaya="masuk" tanpaMenu draf>
+  <header class="kepala kepala--alur" slot="kepala">
+    <Logo />
+    <nav aria-label="Langkah pesan"><ol class="langkah">{daftar.map(([nama, href], i) => <li>{bisa(i) ? <a href={href}>{nama}</a> : <span aria-current={i === langkah ? 'step' : undefined}>{nama}</span>}</li>)}</ol></nav>
+    <a class="tombol tombol--kecil" href={tautan.login}>Masuk<span class="masuk-panjang">&nbsp;ke akun</span></a>
+  </header>
+  <div class="kolom alur-isi">
+    <h1>{judul}</h1>
+    <p class="alur-sub">{sub}</p>
+    <p class="pratinjau"><b>Pratinjau</b> {pratinjau}</p>
+    <slot />
+  </div>
+  <Kaki slot="kaki" tengah />
+</Dasar>

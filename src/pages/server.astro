@@ -1,0 +1,25 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import Tabel from '../components/Tabel.astro';
+import { hargaProxy, mulai, paketVps, tautan, vpsNat } from '../data/situs';
+---
+<Dasar judul="Sewa server dan proxy | Servermikro" deskripsi="VPS Linux dan RDP Windows mulai Rp85.000 per bulan, VPS NAT Rp10.000 per bulan, dan proxy mulai Rp25.000 per 10 IP.">
+  <div class="kolom">
+    <div class="hero"><h1>Sewa server dan proxy</h1><p class="hero__sub">Buat menjalankan aplikasi atau kerja di Windows dari jauh.</p></div>
+    <div class="grid grid--2 muncul jarak-hero">
+      <section class="kotak penuh" aria-labelledby="vps"><div class="judul-baris"><h2 class="h3" id="vps">VPS Linux dan RDP Windows</h2><p>Harganya sama. Server di Amerika Serikat.</p></div><Tabel judul="Harga VPS Linux dan RDP Windows" {...paketVps} jenis="vps" lebar /></section>
+      <div class="kotak pesan-kotak"><h3>VPS Linux</h3><p>Ubuntu, Debian, CentOS, AlmaLinux, atau Rocky Linux. Dapat akses root.</p><a class="tombol" href={tautan.vpsLinux}>Pesan VPS Linux</a></div>
+      <div class="kotak pesan-kotak"><h3>RDP Windows</h3><p>Windows Server 2019 atau 2022. Dapat akses admin.</p><a class="tombol" href={tautan.rdp}>Pesan RDP Windows</a></div>
+    </div>
+    <section class="bagian" aria-labelledby="nat">
+      <div class="judul"><h2 id="nat">VPS NAT untuk proyek kecil</h2><p>Lebih murah, karena alamat IP⁠-⁠nya dipakai bersama.</p></div>
+      <div class="kotak nat"><div><p class="besar">{mulai.vpsNat.nilai}</p><p class="nat__satuan">per bulan</p><a class="tombol" href={tautan.vpsNat}>Pesan VPS NAT</a></div><dl>{vpsNat.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+    </section>
+    <section class="bagian" aria-labelledby="proxy">
+      <div class="judul"><h2 id="proxy">Harga proxy</h2><p>Makin banyak IP yang kamu ambil, makin murah harga per IP⁠-⁠nya.</p></div>
+      <div class="kotak"><Tabel judul="Harga proxy menurut jumlah IP" {...hargaProxy} jenis="proxy" lebar /><a class="tombol" href={tautan.proxy}>Pesan proxy</a></div>
+    </section>
+  </div>
+  <Penutup slot="kaki" baris={['Bingung pilih yang mana?', 'Tanya dulu aja.']} />
+</Dasar>

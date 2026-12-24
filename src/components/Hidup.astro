@@ -1,0 +1,11 @@
+---
+// Gambar kecil yang bergerak di kotak beranda. Hiasan saja, jadi disembunyikan dari pembaca layar.
+interface Props { jenis: 'negara' | 'uptime' | 'jam' }
+const { jenis } = Astro.props;
+const titik = [[24, 7], [41, 19], [35, 39], [13, 39], [7, 19]];
+---
+<svg class={`hidup hidup--${jenis}`} viewBox="0 0 48 48" aria-hidden="true">
+  {jenis === 'negara' && titik.map(([cx, cy], i) => <circle cx={cx} cy={cy} r="5.5" style={`--i:${i}`} />)}
+  {jenis === 'uptime' && [2, 12, 22, 32, 42].map((x, i) => <rect x={x} y="6" width="5" height="36" rx="2.5" style={`--i:${i}`} />)}
+  {jenis === 'jam' && <><circle class="muka" cx="24" cy="24" r="22" /><path class="jarum jarum--jam" d="M24 24V16" /><path class="jarum jarum--menit" d="M24 24V7" /></>}
+</svg>

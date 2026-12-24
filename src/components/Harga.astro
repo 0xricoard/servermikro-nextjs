@@ -1,0 +1,5 @@
+---
+interface Props { nilai: string; satuan?: string; bawah?: boolean }
+const { nilai, satuan = '', bawah = false } = Astro.props;
+---
+<p class:list={['harga', bawah && 'harga--bawah']}>{nilai.startsWith('Rp') && 'Mulai '}<strong>{nilai}</strong>{satuan && <> <span>{satuan}</span></>}</p>

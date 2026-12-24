@@ -1,0 +1,86 @@
+---
+import { Picture } from 'astro:assets';
+import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
+import Peramban from '../components/Peramban.astro';
+import Hidup from '../components/Hidup.astro';
+import Ikon from '../components/Ikon.astro';
+import Harga from '../components/Harga.astro';
+import Kutipan from '../components/Kutipan.astro';
+import restoran from '../assets/restoran.jpg';
+import { angka, daftarServer, kontak, mulai, testimoni } from '../data/situs';
+const isiServer = [['Web hosting', 'Biar websitemu online'], ['VPS Linux', 'Server sendiri'], ['VPS NAT', 'Versi hemat, IP bersama'], ['RDP Windows', 'Windows dari jarak jauh'], ['Proxy', 'IP tambahan']];
+const contoh = [['kopi', 'Contoh: kedai kopi'], ['meja', 'Contoh: toko mebel Selasar Kayu'], ['keramik', 'Contoh: toko keramik Studio Keramik']] as const;
+---
+<Dasar judul="Servermikro: website, hosting, dan server dalam satu tempat" deskripsi="Bikin website atau aplikasi, cari hosting, atau sewa server dan proxy. Semua bisa di Servermikro, dan tim kami siap bantu lewat WhatsApp." cahaya="beranda">
+  <div class="kolom">
+    <div class="hero hero--beranda">
+      <h1>Website, hosting, dan server <br class="lebar" />dalam satu tempat</h1>
+      <p class="hero__sub">Mau bikin website atau aplikasi, cari hosting, atau sewa server? <br class="lebar" />Semua bisa di sini, dan tim kami siap bantu.</p>
+      <div class="hero__aksi"><a class="tombol" href={kontak.whatsappUrl}>Chat WhatsApp</a><a class="tombol tombol--gelap" href="/hosting#harga">Lihat harga</a></div>
+    </div>
+    <div class="grid bento" data-bento>
+      <div class="kotak bento__web">
+        <h2 class="h3 ikon-judul"><Ikon nama="website" />Website dan aplikasi</h2>
+        <p>Kami buatkan sesuai kebutuhan usahamu.</p>
+        <Peramban jenis="keramik" ringkas alamat="Contoh website" judul={false} sizes="(min-width: 60em) 590px, 92vw" utama putar />
+      </div>
+      <div class="kotak bento__server">
+        <h2 class="h3 ikon-judul"><Ikon nama="server" />Hosting, server, dan proxy</h2>
+        <ul class="bento__daftar">{isiServer.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      </div>
+      <div class="kotak bento__angka"><p class="besar" data-hitung>{angka.negara}</p><Hidup jenis="negara" /><h2 class="h3 h3--kecil">Pilihan negara server</h2><p>Singapura, Amerika Serikat, dan Kanada.</p></div>
+      <div class="kotak bento__angka"><p class="besar" data-hitung>{angka.uptime}</p><Hidup jenis="uptime" /><h2 class="h3 h3--kecil">Uptime server</h2><p>Servernya pakai AMD Ryzen 9 dan Intel Xeon, dengan NVMe dan SSD.</p></div>
+      <div class="kotak bento__angka"><p class="besar">24/7</p><Hidup jenis="jam" /><h2 class="h3 h3--kecil">Email dan tiket</h2><p>Email dan tiket bisa dikirim kapan saja. Chat jam 9 pagi sampai 9 malam WIB.</p></div>
+      <div class="kotak bento__aman"><h2 class="h3 ikon-judul"><Ikon nama="aman" />Datamu lebih aman</h2><p>Ada SSL dan backup rutin.</p></div>
+      <div class="kotak bento__klien"><div><h2 class="h3 h3--kecil">Misi kami</h2></div><p>Kami bantu usaha dan perorangan berkembang di internet, lewat website, hosting, dan server yang bisa diandalkan.</p></div>
+    </div>
+  </div>
+
+  <section class="bagian" aria-labelledby="judul-website">
+    <div class="kolom judul"><h2 id="judul-website">Website dan aplikasi untuk usahamu</h2><p>Company profile, toko online, sampai sistem khusus. <br class="lebar" />Ceritakan kebutuhanmu, kami yang kerjakan.</p></div>
+    <div class="slider" data-slider>
+      <ul class="slider__rel" data-rel tabindex="0" role="list" aria-label="Contoh website, geser untuk melihat yang lain">
+        {contoh.map(([j, k]) => <li data-kartu={k}><Peramban jenis={j} alamat={j === 'meja' ? 'selasarkayu.com/meja' : ''} sizes="(min-width: 60em) 900px, 92vw" /></li>)}
+      </ul>
+      <div class="kolom slider__bawah">
+        <button class="geser" type="button" data-mundur aria-label="Contoh sebelumnya"><Ikon nama="kiri" /></button>
+        <p data-teks aria-live="polite">{contoh[1][1]}</p>
+        <button class="geser" type="button" data-maju aria-label="Contoh berikutnya"><Ikon nama="kanan" /></button>
+        <a class="tombol" href="/website">Mulai bikin website</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="judul-hosting">
+    <div class="kolom judul"><h2 id="judul-hosting">Hosting aman untuk websitemu</h2><p>Sudah dapat SSL gratis dan backup harian, uptime 99,9%. <br class="lebar" />Nggak cocok? Ada garansi uang kembali 7 hari.</p></div>
+    <div class="foto">
+      <Picture src={restoran} formats={['avif', 'webp']} widths={[960, 1728, 2400]} sizes="1728px" alt="Ruang makan restoran di malam hari." quality={55} />
+      <div class="notif" role="img" aria-label="Contoh notifikasi website: reservasi baru, meja untuk 4 orang, jam 21.40."><p><span>Reservasi baru</span><span>21.40</span></p><p>Meja untuk 4 orang</p><p>Contoh notifikasi website</p></div>
+    </div>
+    <div class="kolom">
+      <div class="kotak ssl">
+        <div><p class="alamat"><Ikon nama="gembok" /><span><span>https://</span><span>websitemu.com</span></span></p><p class="ket">Ada gembok ini, artinya koneksi ke websitemu aman.</p></div>
+        <div class="ssl__beli"><Harga {...mulai.hosting} /><a class="tombol" href="/hosting">Pilih paket hosting</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="judul-server">
+    <div class="kolom">
+      <div class="judul"><h2 id="judul-server">Server dan proxy untuk proyekmu</h2><p>Pakai VPS kalau website atau aplikasimu butuh server sendiri. <br class="lebar" />Mau kerja di Windows dari jauh? Ada RDP. Butuh IP tambahan? Ada proxy.</p></div>
+      <ul class="grid grid--2">
+        {daftarServer.map((s) => <li class="kotak dua-sisi"><div><h3>{s.nama}</h3><p class="redup">{s.isi}</p></div><Harga {...s.harga} /></li>)}
+      </ul>
+      <div class="bagian__aksi"><a class="tombol" href="/server">Pilih server atau proxy</a></div>
+    </div>
+  </section>
+
+  <section class="bagian" aria-labelledby="judul-testimoni">
+    <div class="kolom">
+      <div class="judul"><h2 id="judul-testimoni">Kata mereka yang sudah pakai</h2></div>
+      <div class="grid grid--3">{testimoni.slice(0, 3).map((t) => <Kutipan {...t} />)}</div>
+    </div>
+  </section>
+  <Penutup slot="kaki" baris={['Bingung pilih yang mana?', 'Tanya dulu aja.']} />
+</Dasar>

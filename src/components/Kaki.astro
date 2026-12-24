@@ -1,0 +1,13 @@
+---
+import Logo from './Logo.astro';
+import { menuBawah } from '../data/situs';
+interface Props { tengah?: boolean }
+const { tengah = false } = Astro.props;
+---
+<footer class:list={['kaki', tengah && 'kaki--tengah']}>
+  {!tengah && <Logo />}
+  <ul>
+    <li data-gerak-wadah hidden><button type="button" data-gerak>Hentikan gerak</button></li>
+    {menuBawah.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+  </ul>
+</footer>
