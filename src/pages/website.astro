@@ -4,8 +4,6 @@ import Penutup from '../components/Penutup.astro';
 import Peramban from '../components/Peramban.astro';
 import Ikon from '../components/Ikon.astro';
 import { hargaWebsiteTampil, kontak, paketWebsite, siapkan, termasukWebsite } from '../data/situs';
-// Pesan awal WhatsApp sesuai paket yang dipilih.
-const wa = (teks: string) => `${kontak.whatsappUrl}?text=${encodeURIComponent(teks)}`;
 const jadwal = [['09.00', 'AC kantor lantai 2', 'Selesai'], ['11.00', 'AC ruang rapat', 'Dikerjakan'], ['14.00', 'AC gudang', 'Menunggu']];
 ---
 <Dasar judul="Bikin website dan aplikasi | Servermikro" deskripsi="Company profile, toko online, sampai sistem khusus. Ceritakan kebutuhanmu, kami yang kerjakan. Harga sesuai kebutuhan.">
@@ -34,7 +32,7 @@ const jadwal = [['09.00', 'AC kantor lantai 2', 'Selesai'], ['11.00', 'AC ruang 
           <div class="kotak paket"><h3>{p.nama}</h3><p>{p.isi}</p>
             {hargaWebsiteTampil ? <><p class="besar paket__harga">{p.harga}</p><p class="paket__kelola">Biaya pengelolaan tahun ke{'\u2011'}2 {p.kelola}</p>
             <ul class="centang">{p.fitur.map((f) => <li><Ikon nama="centang" />{f}</li>)}</ul></> : <p class="h3 paket__harga paket__sesuai">Harga sesuai kebutuhan</p>}
-            <a class="tombol" href={wa(p.pesanWa)}>{p.tombol}</a></div>
+            <a class="tombol" href={kontak.whatsappUrl}>{p.tombol}</a></div>
         ))}
       </div>
       {hargaWebsiteTampil && <><h3 class="anak-judul">Dua paket ini sudah termasuk</h3>

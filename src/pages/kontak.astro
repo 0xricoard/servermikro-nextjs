@@ -15,7 +15,7 @@ import { formUrl, kontak } from '../data/situs';
       </dl>
     </div>
     {/* Form disembunyikan selama penerimanya (PUBLIC_FORM_URL) belum ada. */}
-    {formUrl && <form class="kotak pesan" action={`mailto:${kontak.email}`} method="post" enctype="text/plain" data-url={formUrl} data-wa={kontak.whatsappUrl} data-email={kontak.email} aria-labelledby="tulis">
+    {formUrl && <form class="kotak pesan" action={`mailto:${kontak.email}`} method="post" enctype="text/plain" data-url={formUrl} data-wa={kontak.whatsappDasar} data-email={kontak.email} aria-labelledby="tulis">
       <h2 class="h3" id="tulis">Tulis pesanmu</h2>
       <div class="pesan__dua">
         <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama kamu" required maxlength="100" aria-describedby="g-nama" data-kosong="Isi namamu dulu, ya." /><p class="galat" id="g-nama"></p></div>

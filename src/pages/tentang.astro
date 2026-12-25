@@ -3,7 +3,7 @@ import Dasar from '../layouts/Dasar.astro';
 import Penutup from '../components/Penutup.astro';
 import Ikon from '../components/Ikon.astro';
 import Harga from '../components/Harga.astro';
-import { angka, layanan, lokasi } from '../data/situs';
+import { angka, layanan, legalitas, lokasi } from '../data/situs';
 ---
 <Dasar judul="Tentang Servermikro" deskripsi="Servermikro bikin website dan aplikasi untuk usaha, sekaligus menyediakan hosting dan servernya. Melayani sejak 2020.">
   <div class="kolom">
@@ -14,6 +14,14 @@ import { angka, layanan, lokasi } from '../data/situs';
       <div><dt>Pilihan negara server</dt><dd class="besar">{angka.negara}</dd></div>
     </dl>
     <section class="bagian" aria-labelledby="misi"><div class="judul"><h2 id="misi">Misi kami</h2></div><p class="misi">Bantu usaha dan perorangan berkembang di internet, lewat layanan yang bisa diandalkan dengan harga yang terjangkau.</p></section>
+    <section class="bagian" id="legalitas" aria-labelledby="resmi">
+      <div class="judul"><h2 id="resmi">Terdaftar resmi</h2><p>Kami melayani sejak {angka.sejak}. Pada {legalitas.terdaftar}, Servermikro sudah terdaftar secara resmi.</p></div>
+      <dl class="kotak pasangan pasangan--kotak">
+        <div><dt>Nomor sertifikat pendaftaran</dt><dd class="nomor">{legalitas.sertifikat}</dd></div>
+        <div><dt>Nomor Induk Berusaha (NIB)</dt><dd class="nomor">{legalitas.nib}</dd></div>
+      </dl>
+      <p class="misi misi--legal">Kami hadir untuk menjawab kebutuhan digital usaha dan instansi. Berbekal pengalaman bertahun-tahun, kami bantu wujudkan idemu jadi teknologi yang berguna, dengan biaya yang tetap terjangkau.</p>
+    </section>
     <section class="bagian" id="layanan" aria-labelledby="bantu">
       <div class="judul"><h2 id="bantu">Yang bisa kami bantu</h2><p>Mulai dari bikin websitenya sampai menyewakan servernya.</p></div>
       <ul class="baris-layanan">

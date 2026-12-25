@@ -1,11 +1,23 @@
 // Semua kontak, tautan, harga, dan paket ada di file ini. Ganti di sini, semua halaman ikut berubah.
 
+// Pesan awal yang otomatis terisi di semua tombol dan tautan WhatsApp.
+const pesanWa = 'Halo Kak, ingin konsultasi website';
+const whatsappDasar = 'https://wa.me/62895365906433';
+
 export const kontak = {
   whatsapp: '0895-3659-06433',
-  whatsappUrl: 'https://wa.me/62895365906433',
+  whatsappDasar, // tanpa pesan, dipakai form yang mengisi pesannya sendiri
+  whatsappUrl: `${whatsappDasar}?text=${encodeURIComponent(pesanWa)}`,
   email: 'support@servermikro.com',
   perusahaan: 'PT Servermikro Teknologi Indonesia',
   alamat: ['Jalan Raya Wiradesa, Pekalongan,', 'Jawa Tengah 51152'],
+};
+
+// Data pendaftaran perusahaan, dari Zidan 25 Desember 2026. Tampil di halaman Tentang.
+export const legalitas = {
+  terdaftar: 'Desember 2026',
+  sertifikat: 'AHU-A150911.AH.01.30.Tahun 2026',
+  nib: '2512260030356',
 };
 
 const toko = 'https://my.servermikro.com';
@@ -80,11 +92,11 @@ export const hargaWebsiteTampil = false;
 // Angka dari Desnet, BUKAN harga resmi Servermikro. Belum dikonfirmasi.
 export const paketWebsite = [
   {
-    nama: 'Company profile', isi: 'Buat mengenalkan usaha atau instansimu.', harga: 'Rp3 juta', kelola: 'Rp1.350.000', tombol: 'Pesan company profile', pesanWa: 'Halo Servermikro, saya mau tanya soal pembuatan website company profile.',
+    nama: 'Company profile', isi: 'Buat mengenalkan usaha atau instansimu.', harga: 'Rp3 juta', kelola: 'Rp1.350.000', tombol: 'Pesan company profile',
     fitur: ['Bisa banyak halaman', 'Galeri foto dan video', 'Portofolio dan testimoni', 'Form kontak', 'Portal berita dan kalender acara', 'Hosting 5 GB'],
   },
   {
-    nama: 'Toko online', isi: 'Buat jualan langsung dari websitemu.', harga: 'Rp7 juta', kelola: 'Rp3.450.000', tombol: 'Pesan toko online', pesanWa: 'Halo Servermikro, saya mau tanya soal pembuatan website toko online.',
+    nama: 'Toko online', isi: 'Buat jualan langsung dari websitemu.', harga: 'Rp7 juta', kelola: 'Rp3.450.000', tombol: 'Pesan toko online',
     fitur: ['Katalog produk dan banyak halaman', 'Keranjang belanja', 'Akun member', 'Live chat dan banner pop-up', 'Galeri, portofolio, testimoni, form, dan kalender', 'Hosting 10 GB'],
   },
 ];
