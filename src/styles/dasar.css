@@ -41,7 +41,7 @@ p { text-wrap: pretty; }
 .lompat:focus { transform: none; }
 
 /* Cahaya latar */
-.cahaya { position: absolute; z-index: -1; inset: 0 0 auto; overflow: hidden; pointer-events: none; opacity: .5; background: url(/cahaya.webp) 0 0 / 100% var(--tinggi) no-repeat; mask-image: var(--pudar); }
+.cahaya { position: absolute; z-index: -1; inset: 0 0 auto; overflow: hidden; pointer-events: none; opacity: .3; background: url(/cahaya.webp) 0 0 / 100% var(--tinggi) no-repeat; mask-image: var(--pudar); }
 .cahaya canvas { position: absolute; inset: 0 0 auto; width: 100%; height: var(--tinggi); opacity: 0; }
 .cahaya[data-hidup] canvas { opacity: 1; }
 .cahaya--beranda { --tinggi: 2000px; height: 1470px; }
